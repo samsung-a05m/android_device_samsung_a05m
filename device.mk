@@ -14,14 +14,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Build with GMS
-BUILD_WITH_GAPPS ?= false
-ifeq ($(BUILD_WITH_GAPPS),true)
-$(warning "Shipping with GMS Mini")
-WITH_GMS := true
-TARGET_USES_MINI_GAPPS := true
-else
-WITH_GMS := false
-endif
+include $(DEVICE_PATH)/gms_variant.mk
 
 # Audio
 TARGET_EXCLUDES_AUDIOFX := true
