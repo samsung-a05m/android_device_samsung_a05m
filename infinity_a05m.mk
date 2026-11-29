@@ -8,14 +8,18 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common Infinity stuff.
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 # Inherit from a05m device
 $(call inherit-product, device/samsung/a05m/device.mk)
 
+# Project Infinity-X
+INFINITY_MAINTAINER := "rsuntk/Smiley9000"
+WITH_GAPPS := false
+
 PRODUCT_DEVICE := a05m
-PRODUCT_NAME := lineage_a05m
+PRODUCT_NAME := infinity_a05m
 PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-A055F
 PRODUCT_MANUFACTURER := samsung

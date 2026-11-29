@@ -1,1 +1,4 @@
-# Just empty
+# Project Infinity-X
+ro.product.marketname=Samsung Galaxy A05
+ro.infinity.soc=MediaTek Helio G85
+ro.infinity.camera=50MP + 2MP + 8MP
