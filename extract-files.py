@@ -166,10 +166,16 @@ blob_fixups: blob_fixups_user_type = {
 
      'vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc': blob_fixup()
         .regex_replace('android.hardware.media.c2-mediatek-64b', 'android.hardware.media.c2@1.2-mediatek-64b'),   
- 
+
      'vendor/etc/init/android.hardware.wifi-service-lazy-mediatek.rc': blob_fixup()
-        .regex_replace('android.hardware.wifi-service-lazy', 'android.hardware.wifi-service-lazy-mediatek'), 
-        
+        .regex_replace('android.hardware.wifi-service-lazy', 'android.hardware.wifi-service-lazy-mediatek'),
+
+     # Stop gen4m rejecting iPhones that send a PMKID in SAE association requests.
+     'vendor/firmware/wifi.cfg': blob_fixup()
+        .regex_replace(r'(?m)^SapCheckPmkidInDriver[ \t]+[^\r\n]*',
+                       'SapCheckPmkidInDriver 0')
+        .add_line_if_missing('SapCheckPmkidInDriver 0'),
+
 }  # fmt: skip
 
 module = ExtractUtilsModule(
